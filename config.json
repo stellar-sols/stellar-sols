@@ -1,0 +1,49 @@
+{
+  "site": {
+    "name": "Stellar Solutions",
+    "title": "Stellar Solutions",
+    "motto": "Building and sharing useful things in the open.",
+    "role": "OPEN-SOURCE ENGINEERING",
+    "location": "",
+    "about": "Open-source projects and notes from Stellar Solutions.",
+    "website": "https://github.com/stellar-sols",
+    "email": "",
+    "skills": [],
+    "description": "Open-source projects and notes from Stellar Solutions.",
+    "githubUsername": "stellar-sols",
+    "status": "STELLAR SOLUTIONS · OPEN SOURCE"
+  },
+  "assets": {
+    "primaryLogo": "assets/primary-logo.svg",
+    "wordmark": "assets/wordmark.svg",
+    "socialAvatar": "assets/social-avatar.svg",
+    "favicon": "assets/social-avatar.svg"
+  },
+  "theme": {
+    "colors": {
+      "navy": "#0C1827",
+      "cream": "#F1DDBA",
+      "orange": "#DF731A",
+      "neutral": "#D9D9D9",
+      "paper": "#F5F0E6",
+      "cardText": "#0C1827"
+    },
+    "fonts": {
+      "display": "'Inter', sans-serif",
+      "body": "'Inter', sans-serif",
+      "mono": "'Space Mono', 'Courier New', monospace",
+      "googleFonts": "Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700"
+    }
+  },
+  "projects": [],
+  "blog": {
+    "posts": []
+  },
+  "behavior": {
+    "repositoryLimit": 100,
+    "showForks": false,
+    "reduceMotionByDefault": false,
+    "terminalHistoryFile": "terminal-history.json",
+    "terminalStorageKey": "stark-os-session-v1"
+  }
+}
