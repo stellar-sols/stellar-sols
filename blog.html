@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0C1827">
+  <meta name="description" content="Project stories and notes.">
+  <title>Blog, Stellar Solutions</title>
+  <link rel="icon" href="assets/social-avatar.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Space+Mono&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" defer></script>
+  <script src="blog.js" type="module"></script>
+</head>
+<body class="paper">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><nav aria-label="Main">
+    <a href="index.html#projects">Projects</a>
+    <a id="navBlog" href="blog.html" aria-current="page">Blog</a>
+    <a class="logo" href="index.html" rel="home"><img id="logo" src="assets/wordmark.svg" alt="Home" width="505" height="164"></a>
+    <a href="index.html#about">About</a>
+    <a id="navGithub" href="https://github.com" hidden>GitHub</a>
+  </nav></header>
+  <main class="reading" id="main" tabindex="-1">
+    <section id="list">
+      <header class="masthead">
+        <p class="notice" id="missing" hidden>That post could not be found. Here is everything published so far.</p>
+        <h1 id="listTitle" tabindex="-1">Blog</h1>
+        <p id="listIntro"></p>
+        <div class="topics" id="topics" role="group" aria-label="Filter by topic" hidden></div>
+      </header>
+      <div class="latest" id="latest"></div>
+      <div class="years" id="years" hidden></div>
+    </section>
+
+    <section id="article" hidden>
+      <header class="post-head">
+        <div class="post-words">
+          <a class="back" href="blog.html" data-list>All posts</a>
+          <h1 id="postTitle" tabindex="-1"></h1>
+          <p class="deck" id="postExcerpt"></p>
+          <p class="post-meta" id="postMeta"></p>
+          <div class="share"><button class="button quiet" id="share" type="button"><span>Share post</span></button><button class="button quiet" id="copy" type="button"><span>Copy link</span></button><p class="status" id="shareStatus" role="status"></p></div>
+        </div>
+        <div class="post-art" id="postArt"></div>
+      </header>
+      <div class="post-layout">
+        <nav class="contents" id="contents" aria-labelledby="contentsTitle" hidden><h2 id="contentsTitle">In this post</h2><ul></ul></nav>
+        <article class="prose" id="postBody"></article>
+        <footer class="author"><img id="authorMark" src="assets/social-avatar.svg" alt="" width="64" height="64"><p><strong id="authorName"></strong><br><span id="authorNote"></span></p><a class="button" id="authorLink" href="index.html#contact"><span>Get in touch</span></a></footer>
+      </div>
+      <section class="comments" id="comments" aria-labelledby="commentsTitle" hidden><h2 id="commentsTitle">Comments</h2><div id="thread"></div></section>
+      <aside class="next" id="next" aria-labelledby="nextTitle"><h2 id="nextTitle">Read next</h2><div id="nextPost"></div></aside>
+    </section>
+  </main>
+  <footer class="foot"><span id="footerName"></span><nav aria-label="Footer"><button type="button" data-terminal hidden>Open terminal</button><a id="rss" href="feed.xml" hidden>RSS feed</a><a href="#main">Back to top</a></nav></footer>
+</body>
+</html>

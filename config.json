@@ -2,19 +2,84 @@
   "site": {
     "name": "Stellar Solutions",
     "title": "Stellar Solutions",
-    "motto": "Building and sharing useful things in the open.",
-    "role": "OPEN-SOURCE ENGINEERING",
-    "location": "",
-    "about": "Open-source projects and notes from Stellar Solutions.",
-    "website": "https://github.com/stellar-sols",
-    "email": "",
+    "author": "",
+    "role": "Backend developer",
+    "location": "India",
+    "motto": "Backend developer, based in India.",
+    "description": "I explore ideas and turn them into useful projects, built and shared in the open.",
+    "about": "Stellar Solutions is my home for building and sharing software. I’m a backend developer in India, and I’d like to meet people who enjoy making good projects.",
     "skills": [],
-    "description": "Open-source projects and notes from Stellar Solutions.",
+    "email": "",
     "githubUsername": "stellar-sols",
-    "status": "STELLAR SOLUTIONS · OPEN SOURCE"
+    "social": {
+      "linkedin": "",
+      "x": "",
+      "youtube": "",
+      "instagram": "",
+      "leetcode": "",
+      "devto": "",
+      "hashnode": "",
+      "medium": ""
+    },
+    "resume": "",
+    "links": []
+  },
+  "sections": {
+    "projects": {
+      "title": "Projects",
+      "intro": "What I’m building, with the code and notes behind it."
+    },
+    "blog": {
+      "title": "Notes from the build",
+      "intro": "What I learn while making things.",
+      "homeLimit": 3
+    },
+    "contact": {
+      "title": "Let’s connect"
+    }
+  },
+  "projects": [
+    {
+      "repo": "stellar-sols/stellar-sols.github.io",
+      "name": "This website",
+      "slug": "website",
+      "description": "A portfolio and blog that runs on GitHub Pages and is edited from one JSON file.",
+      "category": "Open source",
+      "language": "JavaScript",
+      "featured": true,
+      "art": "orbits",
+      "readmeUrl": "README.md"
+    }
+  ],
+  "blog": {
+    "posts": [
+      {
+        "file": "why-stellar-solutions.md",
+        "title": "Why I started Stellar Solutions",
+        "date": "2026-12-31",
+        "excerpt": "What I want to build here, and who I hope to meet.",
+        "category": "Notes",
+        "slug": "why-stellar-solutions",
+        "draft": true
+      },
+      {
+        "file": "formatting-guide.md",
+        "title": "How to format a post",
+        "date": "2026-12-30",
+        "excerpt": "Code, tables, quotes and images, with the Markdown that makes each one.",
+        "category": "Guide",
+        "slug": "formatting-guide",
+        "draft": true
+      }
+    ]
+  },
+  "comments": {
+    "repo": "stellar-sols/stellar-sols.github.io",
+    "repoId": "R_kgDOWm6DSA",
+    "category": "",
+    "categoryId": ""
   },
   "assets": {
-    "primaryLogo": "assets/primary-logo.svg",
     "wordmark": "assets/wordmark.svg",
     "socialAvatar": "assets/social-avatar.svg",
     "favicon": "assets/social-avatar.svg"
@@ -25,25 +90,13 @@
       "cream": "#F1DDBA",
       "orange": "#DF731A",
       "neutral": "#D9D9D9",
-      "paper": "#F5F0E6",
-      "cardText": "#0C1827"
+      "paper": "#F5F0E6"
     },
     "fonts": {
-      "display": "'Inter', sans-serif",
-      "body": "'Inter', sans-serif",
-      "mono": "'Space Mono', 'Courier New', monospace",
-      "googleFonts": "Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700"
+      "display": "'Saira', sans-serif",
+      "body": "'Instrument Sans', sans-serif",
+      "mono": "'Space Mono', monospace",
+      "googleFonts": ""
     }
-  },
-  "projects": [],
-  "blog": {
-    "posts": []
-  },
-  "behavior": {
-    "repositoryLimit": 100,
-    "showForks": false,
-    "reduceMotionByDefault": false,
-    "terminalHistoryFile": "terminal-history.json",
-    "terminalStorageKey": "stark-os-session-v1"
   }
 }

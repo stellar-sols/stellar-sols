@@ -1,5 +1,0 @@
-{
-  "schemaVersion": 1,
-  "note": "Published starter manifest only. Visitor commands are stored in browser localStorage and can be downloaded as JSON; a static GitHub Pages site cannot append to this repository file.",
-  "commands": []
-}

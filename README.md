@@ -1,91 +1,106 @@
-# Stark Solutions — portfolio
+# Stellar Solutions
 
-A static, GitHub Pages-friendly portfolio driven by `config.json`. Only projects listed in `projects` appear. Selecting a project expands its card into a README modal; journal posts open in a dedicated reading view on `journal.html`.
+A static portfolio and blog for GitHub Pages. Content comes from `config.json` and the Markdown files in `blog/`. There are no packages to install.
 
-## Run locally
+## Preview
 
-Browsers block many local `fetch()` requests when opening `index.html` as a `file://` URL. Start a small local server from this directory instead:
+With Node 22 or newer:
 
 ```bash
-python3 -m http.server 8000
+npm run dev
 ```
 
-Then open `http://localhost:8000` for the portfolio or `http://localhost:8000/journal.html` for the separate journal.
+Open the address it prints, usually `http://localhost:8000`. Drafts are included, and changes appear when you refresh.
 
-## Configure your identity
+## Edit the site
 
-Edit `config.json`:
-
-- `site.name`, `site.title`, `site.motto`, `site.description`, `site.githubUsername`
-- `assets.primaryLogo`, `assets.wordmark`, `assets.socialAvatar`, `assets.favicon` (the home and journal navigation use `wordmark`, falling back to `primaryLogo`; use `primaryLogo` for larger brand placements)
-- `theme.colors` and `theme.fonts`
-- `projects` (only these projects are shown)
-- `blog.posts` (explicit Markdown post list; rendered on `journal.html`)
-- `site.role`, `site.location`, and `site.about` (used for profile and project context)
-
-Example project:
-
-```json
-{
-  "repo": "YOUR_GITHUB_USERNAME/my-project",
-  "name": "My Project",
-  "description": "A concise card description.",
-  "language": "JavaScript",
-  "featured": true,
-  "branch": "main"
-}
-```
-
-The README defaults to `https://raw.githubusercontent.com/OWNER/REPO/main/README.md`. Add `readmeUrl` to override it, or set a specific `branch` for another default branch. The browser must be able to fetch the selected URL; public GitHub raw URLs work without a token. Absolute image URLs are recommended because relative image paths in remote READMEs resolve from this site, not from the repository.
-
-## Add a blog post
-
-Create a Markdown file under `blog/`, then add its metadata to `blog.posts`:
-
-```json
-{
-  "file": "first-transmission.md",
-  "title": "First transmission",
-  "date": "2026-12-29",
-  "excerpt": "A short preview shown in the journal feed.",
-  "category": "BUILD NOTES",
-  "slug": "first-transmission"
-}
-```
-
-Blog files are explicitly listed because a static browser site cannot reliably discover a directory listing. Each post gets a dedicated reading view and shareable `?post=...` URL on `journal.html`. Project README files and journal posts use GitHub-flavored Markdown rendering, including headings, paragraphs, emphasis, links, images, ordered and unordered lists, task lists, blockquotes, horizontal rules, tables, inline code, and fenced syntax-highlightable code blocks. For a fenced block, add a language after the opening backticks (for example, ` ```js `); the renderer marks the language but does not bundle a syntax-coloring theme. HTML is sanitized before display.
-
-Example Markdown:
-
-````markdown
-# Main heading
-## A subheading
-
-Write **bold**, *italic*, or `inline code`.
-
-```js
-const greeting = 'Hello, world!';
-console.log(greeting);
-```
-
-| Feature | Status |
+| In `config.json` | Controls |
 | --- | --- |
-| Markdown | Ready |
+| `site` | Name, motto, introduction, about text, skills, email, GitHub username |
+| `site.author` | Your own name, shown as “By …” under the title and at the end of posts |
+| `site.social` | LinkedIn, X and other profiles: a username or a full link |
+| `site.resume` | A link, or a file in this folder such as `resume.pdf` |
+| `site.links` | Extra contact links: `{ "label": "Mastodon", "url": "https://…" }` |
+| `sections` | Section headings and introductions; `blog.homeLimit` is the number of posts on the home page |
+| `projects` | Projects, in display order |
+| `blog.posts` | Optional details for posts in `blog/` |
+| `comments` | Comments on posts, off until filled in |
+| `assets` | Logo and icon |
+| `theme` | Colours and fonts |
 
-- A bullet
-- Another bullet
-````
+Anything left empty (`""` or `[]`) stays off the site.
 
-## Publish on GitHub Pages
+### Add a repository
 
-Commit and push this folder’s contents to a GitHub repository. In the repository settings, configure Pages to publish the repository root (or deploy the folder contents as the Pages artifact). Keep `config.json`, `app.js`, `index.html`, `assets/`, and `blog/` together. Use relative asset paths as provided, which work for both user and project Pages sites.
+```json
+{
+  "repo": "username/repository",
+  "name": "My project",
+  "description": "What it does, in one sentence.",
+  "category": "Open source",
+  "language": "TypeScript",
+  "featured": true,
+  "art": "orbits"
+}
+```
 
-## Notes
+Only `repo` is required. The README is loaded from the repository's default branch, including its images; set `branch` to use another one, or `readmeUrl` for a different Markdown file. Set `url` to link to a live site instead of the repository.
 
-- The portfolio is dark-only; the journal is light-only.
-- Interface surfaces and controls use square corners for a consistent, restrained look.
-- The hero wormhole uses a denser star field, glowing lensing rings, a dark central void, and subtle pointer parallax. It respects reduced-motion preferences.
-- Markdown rendering uses `marked` and `DOMPurify` from jsDelivr; an internet connection is required for formatted Markdown. If unavailable, content falls back to escaped plain text.
-- Project cards expand into the README modal. The transition honors `prefers-reduced-motion`; project cards and modal controls are keyboard-accessible.
-- Rename the starter identity and set your username before publishing.
-- The home hero uses a perspective star-tunnel animation to suggest rapid travel through space. It respects the visitor’s reduced-motion preference and runs independently of the rest of the page.
+`featured` projects get a large panel and a wider segment on the disc. The disc shows up to six projects, featured first; with fewer than four, it adds links to contact, GitHub and the blog.
+
+### Add a post
+
+Put a Markdown file in `blog/` and push it. That is all a post needs. The title comes from the first `# heading`, or the file name; the introduction from the first paragraph; the date from the day the file was first committed.
+
+To set them yourself, start the file with any of these:
+
+```
+---
+title: What broke when I load-tested the queue
+date: 2027-01-15
+excerpt: One sentence about what the reader will learn.
+category: Build log
+draft: true
+---
+```
+
+You can also list a post in `blog.posts` in `config.json`, which takes priority. The post's link comes from the file name. Set `slug` to choose it, and do not change it after publishing, because it is part of the link people share.
+
+A post with `draft: true` appears only in your preview. The file is still public if your repository is.
+
+The newest post becomes the large feature on the blog page. Older posts are grouped by year, and a topic filter appears once you have four posts in at least two categories. `blog/formatting-guide.md` shows every kind of formatting.
+
+### Artwork
+
+Every post and project gets its own picture, drawn from its slug, so it never changes by itself. To change it, add one of these to the post or project:
+
+- `artSeed`: any word or number. Try a few until you like the result.
+- `art`: the kind of picture. Choose from `horizon`, `stack`, `orbits`, `grid`, `burst`, `planet`, `tiles`, `towers` or `branches`.
+- `image`: your own picture, with `imageAlt` to describe it.
+
+### Turn on comments
+
+Comments use [giscus](https://giscus.app), which stores them in your repository's Discussions. Visitors sign in with GitHub.
+
+1. In the repository on GitHub, open Settings and turn on Discussions.
+2. Install the giscus app from <https://github.com/apps/giscus> for this repository.
+3. On <https://giscus.app>, enter the repository and choose the Announcements category.
+4. Copy the category name and category ID it shows into `comments` in `config.json`.
+
+Comments stay hidden until all four values are filled in.
+
+### Terminal
+
+Visitors open it with the button on the home page, the link in the footer, or the `` ` `` key. It reads the same `config.json`, so there is nothing to update. Commands are in `terminal.js`.
+
+### Change fonts
+
+Set `theme.fonts.googleFonts` to the part of a Google Fonts URL after `family=`, for example `Inter:wght@400;700&family=Space+Mono`, and name the fonts in `display`, `body` and `mono`.
+
+## Publish
+
+1. Put these files, including the `.github` folder, at the root of the repository.
+2. On GitHub, open Settings, then Pages, and set the source to GitHub Actions.
+3. Push to `main`. The site, RSS feed and preview images are built and published each time.
+
+For an address like `https://name.github.io`, name the repository `name.github.io`.
