@@ -69,7 +69,7 @@
         "excerpt": "Code, tables, quotes and images, with the Markdown that makes each one.",
         "category": "Guide",
         "slug": "formatting-guide",
-        "draft": true
+        "draft": false
       }
     ]
   },
